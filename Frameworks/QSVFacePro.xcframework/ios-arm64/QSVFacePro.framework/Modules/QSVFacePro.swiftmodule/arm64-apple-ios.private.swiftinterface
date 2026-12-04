@@ -1,0 +1,120 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios16.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name QSVFacePro -package-name qsvface
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Accelerate
+import CoreGraphics
+import Foundation
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Face : Swift::Sendable, Swift::Hashable {
+  public let bounds: CoreFoundation::CGRect
+  public let confidence: Swift::Float
+  public let sharpness: Swift::Float
+  public static func == (a: QSVFacePro::Face, b: QSVFacePro::Face) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct LivenessResult : Swift::Sendable {
+  public let score: Swift::Float
+}
+public struct FaceError : Foundation::LocalizedError, Swift::Equatable, Swift::Sendable {
+  public enum Code : Swift::Sendable {
+    case licenseInvalid
+    case licenseAppMismatch
+    case licenseExpired
+    case modelUnavailable
+    case invalidImage
+    case inferenceFailed
+    case invalidTemplate
+    case closed
+    public static func == (a: QSVFacePro::FaceError.QSVFacePro::Code, b: QSVFacePro::FaceError.QSVFacePro::Code) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let code: QSVFacePro::FaceError.QSVFacePro::Code
+  public let errorDescription: Swift::String?
+  public static func == (lhs: QSVFacePro::FaceError, rhs: QSVFacePro::FaceError) -> Swift::Bool
+}
+public struct FaceImage : @unchecked Swift::Sendable {
+  public static let maxDimension: Swift::Int
+  public static let analysisShortSide: Swift::Int
+  public let width: Swift::Int
+  public let height: Swift::Int
+  public init(_ image: CoreGraphics::CGImage) throws
+  public init(_ image: UIKit::UIImage) throws
+}
+public struct FaceTemplate : Swift::Sendable {
+  public init(serialized data: Foundation::Data) throws
+  public func serialized() -> Foundation::Data
+  public static func verify(_ first: QSVFacePro::FaceTemplate, _ second: QSVFacePro::FaceTemplate) -> Swift::Float
+}
+public struct FaceAttributes : Swift::Sendable {
+  public enum Gender : Swift::Sendable {
+    case female, male
+    public static func == (a: QSVFacePro::FaceAttributes.QSVFacePro::Gender, b: QSVFacePro::FaceAttributes.QSVFacePro::Gender) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public enum Emotion : Swift::Int, Swift::CaseIterable, Swift::Sendable {
+    case angry, disgusted, scared, happy, neutral, sad, surprised
+    public init?(rawValue: Swift::Int)
+    public typealias AllCases = [QSVFacePro::FaceAttributes.QSVFacePro::Emotion]
+    public typealias RawValue = Swift::Int
+    nonisolated public static var allCases: [QSVFacePro::FaceAttributes.QSVFacePro::Emotion] {
+      get
+    }
+    public var rawValue: Swift::Int {
+      get
+    }
+  }
+  public let yaw: Swift::Float
+  public let pitch: Swift::Float
+  public let roll: Swift::Float
+  public let ageYears: Swift::Float
+  public let gender: QSVFacePro::FaceAttributes.QSVFacePro::Gender
+  public let femaleScore: Swift::Float
+  public let maskScore: Swift::Float
+  public let glassesScore: Swift::Float
+  public let imageLeftEyeClosureScore: Swift::Float
+  public let imageRightEyeClosureScore: Swift::Float
+  public let emotion: QSVFacePro::FaceAttributes.QSVFacePro::Emotion
+  public var hasMask: Swift::Bool {
+    get
+  }
+  public var hasGlasses: Swift::Bool {
+    get
+  }
+  public var isImageLeftEyeOpen: Swift::Bool {
+    get
+  }
+  public var isImageRightEyeOpen: Swift::Bool {
+    get
+  }
+  public func emotionScore(_ emotion: QSVFacePro::FaceAttributes.QSVFacePro::Emotion) -> Swift::Float
+}
+final public class QsvFace : @unchecked Swift::Sendable {
+  public init(license: Swift::String) throws
+  final public func detect(_ image: QSVFacePro::FaceImage) throws -> [QSVFacePro::Face]
+  final public func checkLiveness(_ image: QSVFacePro::FaceImage, face: QSVFacePro::Face) throws -> QSVFacePro::LivenessResult
+  final public func extractTemplate(_ image: QSVFacePro::FaceImage, face: QSVFacePro::Face) throws -> QSVFacePro::FaceTemplate
+  final public func analyzeAttributes(_ image: QSVFacePro::FaceImage, face: QSVFacePro::Face) throws -> QSVFacePro::FaceAttributes
+  final public func close()
+  @objc deinit
+}
+extension QSVFacePro::FaceError.QSVFacePro::Code : Swift::Equatable {}
+extension QSVFacePro::FaceError.QSVFacePro::Code : Swift::Hashable {}
+extension QSVFacePro::FaceAttributes.QSVFacePro::Gender : Swift::Equatable {}
+extension QSVFacePro::FaceAttributes.QSVFacePro::Gender : Swift::Hashable {}
+extension QSVFacePro::FaceAttributes.QSVFacePro::Emotion : Swift::Equatable {}
+extension QSVFacePro::FaceAttributes.QSVFacePro::Emotion : Swift::Hashable {}
+extension QSVFacePro::FaceAttributes.QSVFacePro::Emotion : Swift::RawRepresentable {}

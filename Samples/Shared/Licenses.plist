@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ai.qazsmartvision.facedemo</key>
+	<string>QSVL1.bGljZW5zZWU9aW9zIGFwcApwcm9kdWN0PWZhY2UKcGxhdGZvcm09aW9zCmFwcD1haS5xYXpzbWFydHZpc2lvbi5mYWNlZGVtbwphcHA9YWkucWF6c21hcnR2aXNpb24uZmFjZWRlbW8uKgpleHBpcmVzPTIwMjctMTItMzEK.nyK9Whql8Il2O9H7l//arSPu7aUu+WCZi2yfadjUwD6B1x4lIzS9askVH1qGLuxe0/0QLzouUbgpAsvF0dIJCQ==</string>
+	<key>ai.qazsmartvision.facedemo.pro</key>
+	<string>QSVL1.bGljZW5zZWU9aW9zIGFwcApwcm9kdWN0PWZhY2UtcHJvCnBsYXRmb3JtPWlvcwphcHA9YWkucWF6c21hcnR2aXNpb24uZmFjZWRlbW8ucHJvCmFwcD1haS5xYXpzbWFydHZpc2lvbi5mYWNlZGVtby5wcm8uKgpleHBpcmVzPTIwMjctMTItMzEK.rqaT/RzgOWfze1C9A/X557vk+v5FJazbLPAvIONBRtbHMayHwPM+4OVG0KtEBGi23qavO/SbPmtCrOPPYn9dDw==</string>
+	<key>ai.qazsmartvision.quickstart</key>
+	<string>QSVL1.bGljZW5zZWU9aW9zIGFwcApwcm9kdWN0PWZhY2UKcGxhdGZvcm09aW9zCmFwcD1haS5xYXpzbWFydHZpc2lvbi5xdWlja3N0YXJ0CmFwcD1haS5xYXpzbWFydHZpc2lvbi5xdWlja3N0YXJ0LioKZXhwaXJlcz0yMDI3LTEyLTMxCg==.dSNWLDeEQwMJi4ZSmfIaJ0Vzayqe++TK6k7HdaxNMxyCt8bPg6srqYJgWSfOC4LClaGBIU1yFjiqY5ec7bj7Cg==</string>
+	<key>ai.qazsmartvision.quickstart.pro</key>
+	<string>QSVL1.bGljZW5zZWU9aW9zIGFwcApwcm9kdWN0PWZhY2UtcHJvCnBsYXRmb3JtPWlvcwphcHA9YWkucWF6c21hcnR2aXNpb24ucXVpY2tzdGFydC5wcm8KYXBwPWFpLnFhenNtYXJ0dmlzaW9uLnF1aWNrc3RhcnQucHJvLioKZXhwaXJlcz0yMDI3LTEyLTMxCg==.QB1oQ0wOuAIO60CRx6hYqdYstJ3KxxuS1HrJjPrHfBgwRdB7FEaxQ2M9f6Yl8EzmMUnzG3OeueEixumXLfp3AA==</string>
+</dict>
+</plist>

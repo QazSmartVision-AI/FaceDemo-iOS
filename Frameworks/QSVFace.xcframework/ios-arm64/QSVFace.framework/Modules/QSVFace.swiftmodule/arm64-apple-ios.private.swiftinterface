@@ -1,0 +1,68 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios16.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name QSVFace -package-name qsvface
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Accelerate
+import CoreGraphics
+import Foundation
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Face : Swift::Sendable, Swift::Hashable {
+  public let bounds: CoreFoundation::CGRect
+  public let confidence: Swift::Float
+  public let sharpness: Swift::Float
+  public static func == (a: QSVFace::Face, b: QSVFace::Face) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct LivenessResult : Swift::Sendable {
+  public let score: Swift::Float
+}
+public struct FaceError : Foundation::LocalizedError, Swift::Equatable, Swift::Sendable {
+  public enum Code : Swift::Sendable {
+    case licenseInvalid
+    case licenseAppMismatch
+    case licenseExpired
+    case modelUnavailable
+    case invalidImage
+    case inferenceFailed
+    case invalidTemplate
+    case closed
+    public static func == (a: QSVFace::FaceError.QSVFace::Code, b: QSVFace::FaceError.QSVFace::Code) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let code: QSVFace::FaceError.QSVFace::Code
+  public let errorDescription: Swift::String?
+  public static func == (lhs: QSVFace::FaceError, rhs: QSVFace::FaceError) -> Swift::Bool
+}
+public struct FaceImage : @unchecked Swift::Sendable {
+  public static let maxDimension: Swift::Int
+  public static let analysisShortSide: Swift::Int
+  public let width: Swift::Int
+  public let height: Swift::Int
+  public init(_ image: CoreGraphics::CGImage) throws
+  public init(_ image: UIKit::UIImage) throws
+}
+public struct FaceTemplate : Swift::Sendable {
+  public init(serialized data: Foundation::Data) throws
+  public func serialized() -> Foundation::Data
+  public static func verify(_ first: QSVFace::FaceTemplate, _ second: QSVFace::FaceTemplate) -> Swift::Float
+}
+final public class QsvFace : @unchecked Swift::Sendable {
+  public init(license: Swift::String) throws
+  final public func detect(_ image: QSVFace::FaceImage) throws -> [QSVFace::Face]
+  final public func checkLiveness(_ image: QSVFace::FaceImage, face: QSVFace::Face) throws -> QSVFace::LivenessResult
+  final public func extractTemplate(_ image: QSVFace::FaceImage, face: QSVFace::Face) throws -> QSVFace::FaceTemplate
+  final public func close()
+  @objc deinit
+}
+extension QSVFace::FaceError.QSVFace::Code : Swift::Equatable {}
+extension QSVFace::FaceError.QSVFace::Code : Swift::Hashable {}
