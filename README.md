@@ -36,6 +36,16 @@ This repository contains the prebuilt SDK frameworks (`Frameworks/`) and two sam
 Xcode project (`Samples/Samples.xcodeproj`). Each app comes in a **Basic** and a **Pro**
 version.
 
+```text
+FaceDemo-iOS/
+├── Samples/                          Quickstart and Face Demo samples (SwiftUI)
+│   └── Samples.xcodeproj
+├── Frameworks/                       the prebuilt SDK
+│   ├── QSVFace.xcframework           Face SDK
+│   └── QSVFacePro.xcframework        Face SDK Pro
+└── Package.swift                     Swift Package Manager manifest for the frameworks
+```
+
 - **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification.
   Every screen lists each call and its result. **Start here to learn the API.**
 - **Face Demo:** a product-style app. Enroll faces from the photo library or the camera,
