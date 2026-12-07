@@ -8,8 +8,8 @@ import QSVFace
 #endif
 
 /// Real-time 1:N identification. For every camera frame with exactly one face it runs
-/// liveness, extracts a template and searches the enrolled faces. Scores are smoothed over a
-/// few frames so the result doesn't flicker. In "Stop on match" mode (the default), a live
+/// liveness, extracts a template and searches the enrolled faces. Each frame is identified on
+/// its own; liveness is smoothed over a few frames. In "Stop on match" mode (the default), a live
 /// enrolled match stops the analysis and opens [LiveMatchView] with the captured face.
 struct LiveIdentifyView: View {
     @Environment(\.dismiss) private var dismiss
@@ -199,13 +199,8 @@ struct LiveFrame {
 
 /// Runs the camera and analyzes its frames off the main thread.
 final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
-    /// Frames that vote on the identity.
-    private static let voteWindow = 5
-    /// Votes needed before a name (or "unknown") is shown.
-    private static let votesNeeded = 3
     /// Weight of the newest liveness score in the running average.
     private static let livenessSmoothing: Float = 0.4
-    private static let unknown = ""
 
     private static let stopOnMatchKey = "stopOnMatch"
 
@@ -238,10 +233,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
     private var analyzeStopOnMatch = true
     /// True while a match is shown; frames are skipped.
     private var holding = false
-    /// When the camera last started, or 0 once its frames are bright enough. Right after it
-    /// starts, auto exposure is still dark; those frames are skipped (see captureOutput).
-    private var warmingUpSince: CFTimeInterval = 0
-    private var votes: [String] = []
     private var smoothedLiveness: Float = -1
     private var lastFrameAt: CFTimeInterval = 0
     private var fps: Double = 0
@@ -256,7 +247,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
                 guard !self.session.isRunning else { return }
                 self.configure()
                 self.session.startRunning()
-                self.startWarmUp()
             }
         }
         let stop = stopOnMatch
@@ -273,7 +263,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         sessionQueue.async {
             self.useFront.toggle()
             self.configure()
-            self.startWarmUp()
         }
         resume()
     }
@@ -287,7 +276,7 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         if !stop { resume() }
     }
 
-    /// Clears the shown result and starts analyzing again (earlier votes and liveness are kept).
+    /// Clears the shown result and starts analyzing again (the smoothed liveness is kept).
     /// Main thread.
     func resume() {
         generationLock.lock()
@@ -295,12 +284,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         generationLock.unlock()
         frame = nil
         analysisQueue.async { self.holding = false }
-    }
-
-    /// Runs on sessionQueue after the camera (re)starts.
-    private func startWarmUp() {
-        let now = CACurrentMediaTime()
-        analysisQueue.async { self.warmingUpSince = now }
     }
 
     /// Runs on sessionQueue.
@@ -350,16 +333,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         guard !holding, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let start = CACurrentMediaTime()
         let ciImage = CIImage(cvPixelBuffer: buffer)
-        // Just after the camera starts, skip frames until auto exposure has brightened them
-        // (at most Config.warmUpSeconds, so a dark room is still analyzed).
-        if warmingUpSince != 0 {
-            if meanBrightness(ciImage) < Config.darkFrameLevel && start - warmingUpSince < Config.warmUpSeconds {
-                publish(start, LiveFrame(imageSize: ciImage.extent.size, mirrored: mirrored, boxes: [],
-                                         hint: "Adjusting to the light…", panel: nil, stats: ""))
-                return
-            }
-            warmingUpSince = 0
-        }
         guard let cgImage = context.createCGImage(ciImage, from: ciImage.extent) else { return }
         let size = CGSize(width: cgImage.width, height: cgImage.height)
         let frameGeneration = currentGeneration
@@ -387,12 +360,10 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
 
             let template = try qsv.extractTemplate(image, face: face)
             let attributes = try Edition.analyzeAttributes(qsv, image: image, face: face)
+            // This frame's best match, if it scores above the threshold.
             let best = store.search(template, maxResults: 1).first
-            vote(best.map { $0.score >= Config.matchThreshold ? $0.id : Self.unknown } ?? Self.unknown)
-            let decided = decidedIdentity()
-            let person = decided.flatMap { $0 == Self.unknown ? nil : store.person($0) }
-            // This frame's best score.
             let bestScore = best?.score ?? 0
+            let person = best.flatMap { $0.score >= Config.matchThreshold ? store.person($0.id) : nil }
             let sharpness = face.sharpness
 
             let label: String
@@ -405,7 +376,7 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
                               thumbnail: nil, symbol: "exclamationmark.triangle",
                               liveness: smoothedLiveness, sharpness: sharpness, attributes: attributes)
             } else if store.count == 0 {
-                (label, color) = ("Identifying…", .brand)
+                (label, color) = ("Unknown person", .unknown)
                 panel = .init(title: "No one is enrolled yet", titleColor: .white,
                               detail: "Enroll a face first, then identify.", thumbnail: nil,
                               symbol: "person.crop.square",
@@ -416,23 +387,15 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
                               detail: String(format: "Match score %.2f (threshold %.2f)", bestScore, Config.matchThreshold),
                               thumbnail: store.thumbnail(person.id), symbol: "person.crop.square",
                               liveness: smoothedLiveness, sharpness: sharpness, attributes: attributes)
-            } else if decided != nil {
+            } else {
                 (label, color) = ("Unknown person", .unknown)
                 panel = .init(title: "Unknown person", titleColor: .white,
                               detail: String(format: "Closest score %.2f (threshold %.2f)", bestScore, Config.matchThreshold),
                               thumbnail: nil, symbol: "person.crop.square",
                               liveness: smoothedLiveness, sharpness: sharpness, attributes: attributes)
-            } else {
-                (label, color) = ("Identifying…", .brand)
-                panel = .init(title: "Identifying…", titleColor: .white, detail: "Hold still for a moment.",
-                              thumbnail: nil, symbol: "person.crop.square",
-                              liveness: smoothedLiveness, sharpness: sharpness, attributes: attributes)
             }
             // In "Stop on match" mode, a live enrolled match ends analysis and opens the result.
-            // This frame must match the decided person by itself, so the result shows a frame that
-            // was recognized (not one carried by earlier votes, such as a dark frame).
-            let frameMatches = best != nil && best?.id == decided && bestScore >= Config.matchThreshold
-            if analyzeStopOnMatch && live, let person, frameMatches {
+            if analyzeStopOnMatch && live, let person {
                 holding = true
                 let match = LiveMatch(
                     faceCrop: ImageTools.cropFace(cgImage, face: face.bounds, size: 320, mirror: mirrored),
@@ -462,21 +425,6 @@ final class LiveCamera: NSObject, ObservableObject, AVCaptureVideoDataOutputSamp
         let frame = LiveFrame(imageSize: result.imageSize, mirrored: result.mirrored, boxes: result.boxes,
                               hint: result.hint, panel: result.panel, stats: stats)
         DispatchQueue.main.async { self.frame = frame }
-    }
-
-    private func vote(_ id: String) {
-        votes.append(id)
-        if votes.count > Self.voteWindow { votes.removeFirst(votes.count - Self.voteWindow) }
-    }
-
-    /// The identity with at least `votesNeeded` of the recent votes, or nil while undecided.
-    private func decidedIdentity() -> String? {
-        var counts: [String: Int] = [:]
-        for id in votes {
-            counts[id, default: 0] += 1
-            if counts[id]! >= Self.votesNeeded { return id }
-        }
-        return nil
     }
 
     /// The frame's mean brightness, 0..255.

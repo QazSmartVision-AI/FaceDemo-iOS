@@ -4,7 +4,7 @@
 
 # Face SDK — iOS samples
 
-**Face detection, passive liveness and face recognition for iOS.**<br>
+**Face detection, face sharpness, passive liveness and face recognition for iOS.**<br>
 **Face SDK Pro** adds face attribute analysis. Everything runs on the device, with no network connection.
 
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
@@ -54,7 +54,9 @@ FaceDemo-iOS/
 
 The Face Demo live camera has two modes. **Stop on match** (the default) stops as soon as a
 live, enrolled person is recognized and shows the camera face next to the enrolled photo, with
-the match score, liveness and sharpness. **Real-time** keeps identifying every frame.
+the match score, liveness and sharpness. **Real-time** keeps identifying every frame. Each
+frame is identified on its own, so a person is recognized from the first frame that matches.
+Every screen shows the face's liveness and sharpness.
 
 The Pro apps also show face attributes: for each photo in the Quickstart, and on the enroll,
 identify and live camera screens in Face Demo.

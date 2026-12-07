@@ -8,11 +8,6 @@ enum Config {
     static let matchThreshold: Float = 0.80
     /// Number of candidates shown on the identify screen.
     static let topMatches = 3
-    /// Live camera: right after the camera starts, frames darker than this mean brightness
-    /// (0..255) are skipped while auto exposure adjusts...
-    static let darkFrameLevel = 40
-    /// ...for at most this long, so a dark room is still analyzed.
-    static let warmUpSeconds: CFTimeInterval = 2
 }
 
 /// Random display names for new enrollments, such as "Aruzhan 47".
