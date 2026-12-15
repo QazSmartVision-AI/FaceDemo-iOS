@@ -164,15 +164,29 @@ template using `FaceTemplate.verify`, then keep the highest scores. Both sample 
 ## Licenses
 
 The SDK needs a license to run. Pass it to `QsvFace(license:)` as a string that starts with
-`QSVL1.`. Each license covers one SDK edition (Face SDK or Face SDK Pro) and your app's bundle
-identifier. The sample apps include development licenses, so they run as soon as you set up
-signing.
+`QSVL1.`. Each license covers one SDK edition (Face SDK or Face SDK Pro) and one or more bundle
+identifiers. The sample apps include development licenses, so they run as soon as you set up
+signing, but those licenses don't unlock your own app.
 
-> [!IMPORTANT]
-> **To get a license for your app, contact us.** Include your app's bundle identifier and the
-> edition you need (Face SDK or Face SDK Pro).
->
-> - Email: [info@qazsmartvision.com](mailto:info@qazsmartvision.com)
+### Get a license
+
+**Free 30-day trial (self-service).** Sign up at [lic.qazsmartvision.com](https://lic.qazsmartvision.com/)
+with your company name and work email. The sign-in code arrives by email. Then:
+
+1. Choose **Face SDK** or **Face SDK Pro**, and **iOS**.
+2. Enter your bundle identifier, for example `com.yourcompany.yourapp`. You can enter several,
+   one per line or separated by commas, or a prefix ending in `.*` to cover every identifier
+   under it.
+3. Click **Generate trial license**. The key appears in a dialog. Copy it, and it stays under
+   **License history**. Download the `.txt` file if you prefer.
+
+iOS bundle identifiers use letters, digits, hyphens and dots, and must not contain underscores.
+Use the identifier that is set in your Xcode target.
+
+**Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the edition you need,
+and your bundle identifier. Our team issues the license after payment, and it appears in your
+License history.
 
 The license is checked on the device, without a network call. If the check fails, creating
 `QsvFace` throws a `FaceError`, and its `code` tells you why:
@@ -196,4 +210,7 @@ identifier (`SampleLicense.swift`). The included development licenses expire on 
 | `ai.qazsmartvision.facedemo` | Face SDK |
 | `ai.qazsmartvision.facedemo.pro` | Face SDK Pro |
 
-To use your own license in a sample, replace its entry in `Licenses.plist` and rebuild.
+To use your own license in a sample, replace its entry in `Licenses.plist` and rebuild. The
+entry is keyed by the app's bundle identifier, so it must match the Xcode target exactly. Trial
+and perpetual keys are private to you, so keep your copy of `Licenses.plist` out of public source
+control.
