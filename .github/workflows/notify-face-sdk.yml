@@ -1,0 +1,30 @@
+name: Notify FaceSDK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository_owner == 'QazSmartVision-AI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request a refresh of the SDK's demo submodules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.FACE_SDK_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::warning::FACE_SDK_DISPATCH_TOKEN is unavailable. The SDK scheduled sync will pick up this change.'
+            exit 0
+          fi
+
+          # Only request a refresh. The SDK looks up all six main branches itself.
+          gh api --method POST --silent \
+            repos/QazSmartVision-AI/FaceSDK-Android-iOS/actions/workflows/sync-demo-submodules.yml/dispatches \
+            -f ref=main
