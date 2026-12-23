@@ -29,10 +29,18 @@ struct IdentifyView: View {
     @EnvironmentObject private var model: AppModel
     @State private var outcome: Outcome?
     @State private var error: String?
+    /// Set when the photo has more than one face: each face is identified and listed.
+    @State private var batch: [IdentifyOutcome]?
 
     var body: some View {
-        AnalysisContainer(analyzing: outcome == nil && error == nil, error: error) {
-            if let outcome { content(outcome) }
+        Group {
+            if let batch {
+                batchResults(batch)
+            } else {
+                AnalysisContainer(analyzing: outcome == nil && error == nil, error: error) {
+                    if let outcome { content(outcome) }
+                }
+            }
         }
         .background(Color.screen)
         .navigationTitle("Identify face")
@@ -125,11 +133,66 @@ struct IdentifyView: View {
         }
     }
 
+    /// The results of a multi-face identification: each face, its liveness, and its best enrolled match.
+    private func batchResults(_ outcomes: [IdentifyOutcome]) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("\(outcomes.count) faces found").font(.headline)
+                ForEach(outcomes) { outcome in
+                    Card {
+                        HStack(alignment: .top, spacing: 12) {
+                            FaceThumbnail(image: outcome.known ? outcome.matchThumbnail ?? outcome.crop : outcome.crop, size: 64)
+                            VStack(alignment: .leading, spacing: 4) {
+                                batchTitle(outcome)
+                                batchDetail(outcome)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                    }
+                }
+                Button {
+                    model.path.removeAll()
+                } label: {
+                    Text("Done").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding()
+        }
+    }
+
+    @ViewBuilder private func batchTitle(_ outcome: IdentifyOutcome) -> some View {
+        if !outcome.live {
+            Text("Spoof detected").font(.headline).foregroundStyle(.red)
+        } else if outcome.known, let best = outcome.best {
+            Text(best.name).font(.headline).foregroundStyle(.green)
+        } else {
+            Text("Unknown person").font(.headline)
+        }
+    }
+
+    @ViewBuilder private func batchDetail(_ outcome: IdentifyOutcome) -> some View {
+        if !outcome.live {
+            Text(String(format: "Liveness %.2f, not identified", outcome.liveness))
+                .font(.footnote).foregroundStyle(.secondary)
+        } else if let best = outcome.best {
+            Text(String(format: "Score %.2f · threshold %.2f", best.score, Config.matchThreshold))
+                .font(.footnote).foregroundStyle(.secondary)
+        } else {
+            Text("No one is enrolled yet").font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
     private func identify() async {
-        guard outcome == nil else { return }
+        guard outcome == nil, batch == nil else { return }
         let photo = photo
         let mirrored = mirrored
         do {
+            let count = try await offMain { try BatchEnroll.faceCount(photo) }
+            if count > 1 {
+                batch = try await offMain { try BatchIdentify.run(photo, mirrored: mirrored) }
+                return
+            }
             let result = try await offMain { () -> Outcome in
                 let analysis = try FaceAnalysis.run(DemoEngine.shared.face(), photo: photo, mirrorCrop: mirrored)
                 let store = DemoEngine.shared.store

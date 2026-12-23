@@ -15,7 +15,7 @@ extension Color {
         self.init(UIColor { $0.userInterfaceStyle == .dark ? color(dark ?? light) : color(light) })
     }
 
-    // QazSmartVision.ai brand, from the logo: navy to sky blue (same as the Android demo).
+    // QazSmartVision.AI brand, from the logo: navy to sky blue (same as the Android demo).
     static let brandPrimary = Color(hex: 0x0A2A5C)
     static let brandBright = Color(hex: 0x2F74E0)
     static let brandAccent = Color(hex: 0xA9D0F5)

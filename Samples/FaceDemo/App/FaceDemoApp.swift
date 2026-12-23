@@ -31,7 +31,7 @@ final class Photo: Hashable {
 }
 
 enum Route: Hashable {
-    case enroll(Photo), identify(Photo), enrolled
+    case enroll(Photo), identify(Photo), enrolled, quickstart
 }
 
 /// App-wide state shown on the home screen.
@@ -95,11 +95,11 @@ struct HomeView: View {
             ScrollView {
                 header(topInset: geometry.safeAreaInsets.top,
                        tall: geometry.size.height + geometry.safeAreaInsets.top + geometry.safeAreaInsets.bottom >= 720)
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
                     Menu {
                         sourceButtons(for: .enroll)
                     } label: {
-                        card("Enroll face", "Add a person from a photo or the camera", symbol: "person.badge.plus")
+                        card("Enroll face", "From a photo or the camera", symbol: "person.badge.plus")
                     }
                     .menuStyle(.button)
                     .buttonStyle(.plain)
@@ -110,7 +110,7 @@ struct HomeView: View {
                             .disabled(!CameraPicker.isAvailable)
                         sourceButtons(for: .identify)
                     } label: {
-                        card("Identify face", "Recognize a person live or from a photo", symbol: "person.crop.rectangle")
+                        card("Identify face", "Live camera or a photo", symbol: "person.crop.rectangle")
                     }
                     .menuStyle(.button)
                     .buttonStyle(.plain)
@@ -119,6 +119,10 @@ struct HomeView: View {
                     NavigationLink(value: Route.enrolled) {
                         card("Enrolled faces", model.enrolledCount == 1 ? "1 person" : "\(model.enrolledCount) people",
                              symbol: "person.3")
+                    }
+                    .buttonStyle(.plain)
+                    NavigationLink(value: Route.quickstart) {
+                        card("Quickstart", "Add the SDK, read a first result", symbol: "book")
                     }
                     .buttonStyle(.plain)
                     licenseCard
@@ -136,6 +140,7 @@ struct HomeView: View {
                 case .enroll(let photo): EnrollView(photo: photo.image, mirrored: photo.mirrored)
                 case .identify(let photo): IdentifyView(photo: photo.image, mirrored: photo.mirrored)
                 case .enrolled: EnrolledView()
+                case .quickstart: QuickstartView()
                 }
             }
         }
@@ -177,11 +182,11 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 BrandLogo(size: 40)
-                Text("QazSmartVision.ai").font(.system(size: 18, weight: .bold))
+                Text("QazSmartVision.AI").font(.system(size: 18, weight: .bold))
             }
             Text(Edition.appName)
                 .font(.system(size: tall ? 36 : 28, weight: .bold))
-                .padding(.top, tall ? 16 : 18)
+                .padding(.top, 12)
             Text(Edition.tagline)
                 .font(.system(size: tall ? 16 : 14))
                 .lineSpacing(6)  // line height 22 / 20, as on Android
@@ -191,8 +196,8 @@ struct HomeView: View {
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 22)
-        .padding(.top, topInset + (tall ? 18 : 16))
-        .padding(.bottom, 24)
+        .padding(.top, topInset + (tall ? 14 : 12))
+        .padding(.bottom, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             ZStack(alignment: .topTrailing) {
@@ -240,7 +245,7 @@ struct HomeView: View {
             Spacer()
             Image(systemName: "chevron.right").foregroundStyle(.tertiary)
         }
-        .padding()
+        .padding(12)
         .background(Color.surface, in: RoundedRectangle(cornerRadius: 16))
     }
 

@@ -17,10 +17,18 @@ struct EnrollView: View {
     @State private var similar: (person: Person, score: Float)?
     @State private var name = ""
     @State private var saving = false
+    /// Set when the photo has more than one face: those faces are enrolled automatically.
+    @State private var batch: [EnrollOutcome]?
 
     var body: some View {
-        AnalysisContainer(analyzing: analysis == nil && error == nil, error: error) {
-            if let analysis { content(analysis) }
+        Group {
+            if let batch {
+                batchResults(batch)
+            } else {
+                AnalysisContainer(analyzing: analysis == nil && error == nil, error: error) {
+                    if let analysis { content(analysis) }
+                }
+            }
         }
         .background(Color.screen)
         .navigationTitle("Enroll face")
@@ -65,11 +73,52 @@ struct EnrollView: View {
         }
     }
 
+    /// The results of a multi-face enrollment: each face and whether it made a new person or joined one.
+    private func batchResults(_ outcomes: [EnrollOutcome]) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("\(outcomes.count) faces found and enrolled").font(.headline)
+                ForEach(outcomes) { outcome in
+                    Card {
+                        HStack(spacing: 12) {
+                            FaceThumbnail(image: outcome.crop, size: 64)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(outcome.name).font(.headline)
+                                Text(outcomeText(outcome)).font(.footnote).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                    }
+                }
+                Button {
+                    model.path.removeAll()
+                } label: {
+                    Text("Done").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding()
+        }
+    }
+
+    private func outcomeText(_ outcome: EnrollOutcome) -> String {
+        if outcome.added, let score = outcome.score {
+            return String(format: "Added to this person · score %.2f · %d photos", score, outcome.photoCount)
+        }
+        return "New person enrolled"
+    }
+
     private func analyze() async {
-        guard analysis == nil else { return }
+        guard analysis == nil, batch == nil else { return }
         let photo = photo
         let mirrored = mirrored
         do {
+            let count = try await offMain { try BatchEnroll.faceCount(photo) }
+            if count > 1 {
+                let outcomes = try await offMain { try BatchEnroll.run(photo, mirrored: mirrored) }
+                batch = outcomes
+                return
+            }
             let (result, best, names) = try await offMain { () -> (FaceAnalysis, (Person, Float)?, [String]) in
                 let result = try FaceAnalysis.run(DemoEngine.shared.face(), photo: photo, mirrorCrop: mirrored)
                 let store = DemoEngine.shared.store
