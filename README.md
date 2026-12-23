@@ -15,6 +15,19 @@
 
 </div>
 
+## Sample app screenshots
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/b6e38496-fb37-43be-a431-814100a86ef7"><img src="https://github.com/user-attachments/assets/b6e38496-fb37-43be-a431-814100a86ef7" width="24%" 
+  alt="Home"></a>
+  <a href="https://github.com/user-attachments/assets/445e9266-2214-499d-ac1a-68bed3b86bbb"><img src="https://github.com/user-attachments/assets/445e9266-2214-499d-ac1a-68bed3b86bbb" width="24%" 
+  alt="Enroll"></a>
+  <a href="https://github.com/user-attachments/assets/7ea9efa7-92b3-4957-9e48-7dbd846261a6"><img src="https://github.com/user-attachments/assets/7ea9efa7-92b3-4957-9e48-7dbd846261a6" width="24%" alt="Identify"></a>
+  <a href="https://github.com/user-attachments/assets/f9ca379a-3b99-404b-b3fc-d52dd58477cd"><img src="https://github.com/user-attachments/assets/f9ca379a-3b99-404b-b3fc-d52dd58477cd" width="24%" 
+  alt="Quickstart"></a><br>
+  <em>The sample app’s Home, Enroll, Identify, and Quickstart screens.</em>
+</p>
+
 ## Sample apps
 
 This repository contains the prebuilt SDK frameworks (`Frameworks/`) and the sample app in one
