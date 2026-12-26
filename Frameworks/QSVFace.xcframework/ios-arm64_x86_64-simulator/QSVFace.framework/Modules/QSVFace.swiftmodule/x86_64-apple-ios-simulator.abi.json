@@ -1,0 +1,2691 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "QSVFace",
+    "printedName": "QSVFace",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "CoreGraphics",
+        "printedName": "CoreGraphics",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Face",
+        "printedName": "Face",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "bounds",
+            "printedName": "bounds",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace4FaceV6boundsSo6CGRectVvp",
+            "mangledName": "$s7QSVFace4FaceV6boundsSo6CGRectVvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGRect",
+                    "printedName": "CoreFoundation.CGRect",
+                    "usr": "c:@S@CGRect"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace4FaceV6boundsSo6CGRectVvg",
+                "mangledName": "$s7QSVFace4FaceV6boundsSo6CGRectVvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "confidence",
+            "printedName": "confidence",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace4FaceV10confidenceSfvp",
+            "mangledName": "$s7QSVFace4FaceV10confidenceSfvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace4FaceV10confidenceSfvg",
+                "mangledName": "$s7QSVFace4FaceV10confidenceSfvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sharpness",
+            "printedName": "sharpness",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace4FaceV9sharpnessSfvp",
+            "mangledName": "$s7QSVFace4FaceV9sharpnessSfvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace4FaceV9sharpnessSfvg",
+                "mangledName": "$s7QSVFace4FaceV9sharpnessSfvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rawBounds",
+            "printedName": "rawBounds",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace4FaceV9rawBoundsSo6CGRectVvp",
+            "mangledName": "$s7QSVFace4FaceV9rawBoundsSo6CGRectVvp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGRect",
+                    "printedName": "CoreFoundation.CGRect",
+                    "usr": "c:@S@CGRect"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace4FaceV9rawBoundsSo6CGRectVvg",
+                "mangledName": "$s7QSVFace4FaceV9rawBoundsSo6CGRectVvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(bounds:confidence:sharpness:rawBounds:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace4FaceV6bounds10confidence9sharpness9rawBoundsACSo6CGRectV_S2fAItcfc",
+            "mangledName": "$s7QSVFace4FaceV6bounds10confidence9sharpness9rawBoundsACSo6CGRectV_S2fAItcfc",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace4FaceV9hashValueSivp",
+            "mangledName": "$s7QSVFace4FaceV9hashValueSivp",
+            "moduleName": "QSVFace",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace4FaceV9hashValueSivg",
+                "mangledName": "$s7QSVFace4FaceV9hashValueSivg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace4FaceV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s7QSVFace4FaceV4hash4intoys6HasherVz_tF",
+            "moduleName": "QSVFace",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace4FaceV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7QSVFace4FaceV2eeoiySbAC_ACtFZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:7QSVFace4FaceV",
+        "mangledName": "$s7QSVFace4FaceV",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LivenessResult",
+        "printedName": "LivenessResult",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "score",
+            "printedName": "score",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace14LivenessResultV5scoreSfvp",
+            "mangledName": "$s7QSVFace14LivenessResultV5scoreSfvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace14LivenessResultV5scoreSfvg",
+                "mangledName": "$s7QSVFace14LivenessResultV5scoreSfvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(score:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LivenessResult",
+                "printedName": "QSVFace.LivenessResult",
+                "usr": "s:7QSVFace14LivenessResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace14LivenessResultV5scoreACSf_tcfc",
+            "mangledName": "$s7QSVFace14LivenessResultV5scoreACSf_tcfc",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:7QSVFace14LivenessResultV",
+        "mangledName": "$s7QSVFace14LivenessResultV",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "CoreGraphics",
+        "printedName": "CoreGraphics",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "Import",
+        "name": "CQSVFace",
+        "printedName": "CQSVFace",
+        "declKind": "Import",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FaceEngine",
+        "printedName": "FaceEngine",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "attributeCount",
+            "printedName": "attributeCount",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace10FaceEngineC14attributeCountSivpZ",
+            "mangledName": "$s7QSVFace10FaceEngineC14attributeCountSivpZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "isInternal": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace10FaceEngineC14attributeCountSivgZ",
+                "mangledName": "$s7QSVFace10FaceEngineC14attributeCountSivgZ",
+                "moduleName": "QSVFace",
+                "static": true,
+                "implicit": true,
+                "isInternal": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(license:bundleIdentifier:attributeModels:editionName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceEngine",
+                "printedName": "QSVFace.FaceEngine",
+                "usr": "s:7QSVFace10FaceEngineC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace10FaceEngineC7license16bundleIdentifier15attributeModels11editionNameACSS_SSSg10Foundation3URLVSgSStKcfc",
+            "mangledName": "$s7QSVFace10FaceEngineC7license16bundleIdentifier15attributeModels11editionNameACSS_SSSg10Foundation3URLVSgSStKcfc",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "resources",
+            "printedName": "resources",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bundle",
+                "printedName": "Foundation.Bundle",
+                "usr": "c:objc(cs)NSBundle"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace10FaceEngineC9resourcesSo8NSBundleCvpZ",
+            "mangledName": "$s7QSVFace10FaceEngineC9resourcesSo8NSBundleCvpZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bundle",
+                    "printedName": "Foundation.Bundle",
+                    "usr": "c:objc(cs)NSBundle"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace10FaceEngineC9resourcesSo8NSBundleCvgZ",
+                "mangledName": "$s7QSVFace10FaceEngineC9resourcesSo8NSBundleCvgZ",
+                "moduleName": "QSVFace",
+                "static": true,
+                "isInternal": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "close",
+            "printedName": "close()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace10FaceEngineC5closeyyF",
+            "mangledName": "$s7QSVFace10FaceEngineC5closeyyF",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "detect",
+            "printedName": "detect(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[QSVFace.Face]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Face",
+                    "printedName": "QSVFace.Face",
+                    "usr": "s:7QSVFace4FaceV"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace10FaceEngineC6detectySayAA0B0VGAA0B5ImageVKF",
+            "mangledName": "$s7QSVFace10FaceEngineC6detectySayAA0B0VGAA0B5ImageVKF",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "checkLiveness",
+            "printedName": "checkLiveness(_:face:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LivenessResult",
+                "printedName": "QSVFace.LivenessResult",
+                "usr": "s:7QSVFace14LivenessResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace10FaceEngineC13checkLiveness_4faceAA0E6ResultVAA0B5ImageV_AA0B0VtKF",
+            "mangledName": "$s7QSVFace10FaceEngineC13checkLiveness_4faceAA0E6ResultVAA0B5ImageV_AA0B0VtKF",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "extractTemplate",
+            "printedName": "extractTemplate(_:face:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace10FaceEngineC15extractTemplate_4faceAA0bE0VAA0B5ImageV_AA0B0VtKF",
+            "mangledName": "$s7QSVFace10FaceEngineC15extractTemplate_4faceAA0bE0VAA0B5ImageV_AA0B0VtKF",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "analyzeAttributes",
+            "printedName": "analyzeAttributes(_:face:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.Float]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace10FaceEngineC17analyzeAttributes_4faceSaySfGAA0B5ImageV_AA0B0VtKF",
+            "mangledName": "$s7QSVFace10FaceEngineC17analyzeAttributes_4faceSaySfGAA0B5ImageV_AA0B0VtKF",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:7QSVFace10FaceEngineC",
+        "mangledName": "$s7QSVFace10FaceEngineC",
+        "moduleName": "QSVFace",
+        "isInternal": true,
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FaceError",
+        "printedName": "FaceError",
+        "children": [
+          {
+            "kind": "TypeDecl",
+            "name": "Code",
+            "printedName": "Code",
+            "children": [
+              {
+                "kind": "Var",
+                "name": "licenseInvalid",
+                "printedName": "licenseInvalid",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO14licenseInvalidyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO14licenseInvalidyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "licenseAppMismatch",
+                "printedName": "licenseAppMismatch",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO18licenseAppMismatchyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO18licenseAppMismatchyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "licenseExpired",
+                "printedName": "licenseExpired",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO14licenseExpiredyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO14licenseExpiredyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "modelUnavailable",
+                "printedName": "modelUnavailable",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO16modelUnavailableyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO16modelUnavailableyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "invalidImage",
+                "printedName": "invalidImage",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO12invalidImageyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO12invalidImageyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "inferenceFailed",
+                "printedName": "inferenceFailed",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO15inferenceFailedyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO15inferenceFailedyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "invalidTemplate",
+                "printedName": "invalidTemplate",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO15invalidTemplateyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO15invalidTemplateyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "closed",
+                "printedName": "closed",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(QSVFace.FaceError.Code.Type) -> QSVFace.FaceError.Code",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Code",
+                        "printedName": "QSVFace.FaceError.Code",
+                        "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "QSVFace.FaceError.Code.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Code",
+                            "printedName": "QSVFace.FaceError.Code",
+                            "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO6closedyA2EmF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO6closedyA2EmF",
+                "moduleName": "QSVFace",
+                "declAttributes": [
+                  "RawDocComment"
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Code",
+                    "printedName": "QSVFace.FaceError.Code",
+                    "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Code",
+                    "printedName": "QSVFace.FaceError.Code",
+                    "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO2eeoiySbAE_AEtFZ",
+                "moduleName": "QSVFace",
+                "static": true,
+                "implicit": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO9hashValueSivp",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO9hashValueSivp",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7QSVFace9FaceErrorV4CodeO9hashValueSivg",
+                    "mangledName": "$s7QSVFace9FaceErrorV4CodeO9hashValueSivg",
+                    "moduleName": "QSVFace",
+                    "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO4hash4intoys6HasherVz_tF",
+                "mangledName": "$s7QSVFace9FaceErrorV4CodeO4hash4intoys6HasherVz_tF",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "funcSelfKind": "NonMutating"
+              }
+            ],
+            "declKind": "Enum",
+            "usr": "s:7QSVFace9FaceErrorV4CodeO",
+            "mangledName": "$s7QSVFace9FaceErrorV4CodeO",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Hashable",
+                "printedName": "Hashable",
+                "usr": "s:SH",
+                "mangledName": "$sSH"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Sendable",
+                "printedName": "Sendable",
+                "usr": "s:s8SendableP",
+                "mangledName": "$ss8SendableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "SendableMetatype",
+                "printedName": "SendableMetatype",
+                "usr": "s:s16SendableMetatypeP",
+                "mangledName": "$ss16SendableMetatypeP"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "code",
+            "printedName": "code",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Code",
+                "printedName": "QSVFace.FaceError.Code",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceErrorV4codeAC4CodeOvp",
+            "mangledName": "$s7QSVFace9FaceErrorV4codeAC4CodeOvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Code",
+                    "printedName": "QSVFace.FaceError.Code",
+                    "usr": "s:7QSVFace9FaceErrorV4CodeO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceErrorV4codeAC4CodeOvg",
+                "mangledName": "$s7QSVFace9FaceErrorV4codeAC4CodeOvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errorDescription",
+            "printedName": "errorDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceErrorV16errorDescriptionSSSgvp",
+            "mangledName": "$s7QSVFace9FaceErrorV16errorDescriptionSSSgvp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceErrorV16errorDescriptionSSSgvg",
+                "mangledName": "$s7QSVFace9FaceErrorV16errorDescriptionSSSgvg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceError",
+                "printedName": "QSVFace.FaceError",
+                "usr": "s:7QSVFace9FaceErrorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Code",
+                "printedName": "QSVFace.FaceError.Code",
+                "usr": "s:7QSVFace9FaceErrorV4CodeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace9FaceErrorVyA2C4CodeO_SStcfc",
+            "mangledName": "$s7QSVFace9FaceErrorVyA2C4CodeO_SStcfc",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceError",
+                "printedName": "QSVFace.FaceError",
+                "usr": "s:7QSVFace9FaceErrorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceError",
+                "printedName": "QSVFace.FaceError",
+                "usr": "s:7QSVFace9FaceErrorV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace9FaceErrorV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s7QSVFace9FaceErrorV2eeoiySbAC_ACtFZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:7QSVFace9FaceErrorV",
+        "mangledName": "$s7QSVFace9FaceErrorV",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "LocalizedError",
+            "printedName": "LocalizedError",
+            "usr": "s:10Foundation14LocalizedErrorP",
+            "mangledName": "$s10Foundation14LocalizedErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Accelerate",
+        "printedName": "Accelerate",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreGraphics",
+        "printedName": "CoreGraphics",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "Import",
+        "name": "CQSVFace",
+        "printedName": "CQSVFace",
+        "declKind": "Import",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FaceImage",
+        "printedName": "FaceImage",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "maxDimension",
+            "printedName": "maxDimension",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV12maxDimensionSivpZ",
+            "mangledName": "$s7QSVFace9FaceImageV12maxDimensionSivpZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV12maxDimensionSivgZ",
+                "mangledName": "$s7QSVFace9FaceImageV12maxDimensionSivgZ",
+                "moduleName": "QSVFace",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "analysisShortSide",
+            "printedName": "analysisShortSide",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV17analysisShortSideSivpZ",
+            "mangledName": "$s7QSVFace9FaceImageV17analysisShortSideSivpZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV17analysisShortSideSivgZ",
+                "mangledName": "$s7QSVFace9FaceImageV17analysisShortSideSivgZ",
+                "moduleName": "QSVFace",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "width",
+            "printedName": "width",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV5widthSivp",
+            "mangledName": "$s7QSVFace9FaceImageV5widthSivp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV5widthSivg",
+                "mangledName": "$s7QSVFace9FaceImageV5widthSivg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "height",
+            "printedName": "height",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV6heightSivp",
+            "mangledName": "$s7QSVFace9FaceImageV6heightSivp",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV6heightSivg",
+                "mangledName": "$s7QSVFace9FaceImageV6heightSivg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "analysisWidth",
+            "printedName": "analysisWidth",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV13analysisWidthSivp",
+            "mangledName": "$s7QSVFace9FaceImageV13analysisWidthSivp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV13analysisWidthSivg",
+                "mangledName": "$s7QSVFace9FaceImageV13analysisWidthSivg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "analysisHeight",
+            "printedName": "analysisHeight",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV14analysisHeightSivp",
+            "mangledName": "$s7QSVFace9FaceImageV14analysisHeightSivp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV14analysisHeightSivg",
+                "mangledName": "$s7QSVFace9FaceImageV14analysisHeightSivg",
+                "moduleName": "QSVFace",
+                "implicit": true,
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGImage",
+                "printedName": "CoreGraphics.CGImage",
+                "usr": "c:@T@CGImageRef"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace9FaceImageVyACSo10CGImageRefaKcfc",
+            "mangledName": "$s7QSVFace9FaceImageVyACSo10CGImageRefaKcfc",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIImage",
+                "printedName": "UIKit.UIImage",
+                "usr": "c:objc(cs)UIImage"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace9FaceImageVyACSo7UIImageCKcfc",
+            "mangledName": "$s7QSVFace9FaceImageVyACSo7UIImageCKcfc",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "withNative",
+            "printedName": "withNative(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CQSVFace.QSVImage) throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "QSVImage",
+                    "printedName": "CQSVFace.QSVImage",
+                    "usr": "c:@SA@QSVImage"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace9FaceImageV10withNativeyxxSo8QSVImageaKXEKlF",
+            "mangledName": "$s7QSVFace9FaceImageV10withNativeyxxSo8QSVImageaKXEKlF",
+            "moduleName": "QSVFace",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "isInternal": true,
+            "declAttributes": [
+              "Rethrows",
+              "AccessControl"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "bounds",
+            "printedName": "bounds",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV6boundsSo6CGRectVvp",
+            "mangledName": "$s7QSVFace9FaceImageV6boundsSo6CGRectVvp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGRect",
+                    "printedName": "CoreFoundation.CGRect",
+                    "usr": "c:@S@CGRect"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV6boundsSo6CGRectVvg",
+                "mangledName": "$s7QSVFace9FaceImageV6boundsSo6CGRectVvg",
+                "moduleName": "QSVFace",
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "scaleX",
+            "printedName": "scaleX",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV6scaleX14CoreFoundation7CGFloatVvp",
+            "mangledName": "$s7QSVFace9FaceImageV6scaleX12CoreGraphics7CGFloatVvp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV6scaleX14CoreFoundation7CGFloatVvg",
+                "mangledName": "$s7QSVFace9FaceImageV6scaleX12CoreGraphics7CGFloatVvg",
+                "moduleName": "QSVFace",
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "scaleY",
+            "printedName": "scaleY",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7QSVFace9FaceImageV6scaleY14CoreFoundation7CGFloatVvp",
+            "mangledName": "$s7QSVFace9FaceImageV6scaleY12CoreGraphics7CGFloatVvp",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7QSVFace9FaceImageV6scaleY14CoreFoundation7CGFloatVvg",
+                "mangledName": "$s7QSVFace9FaceImageV6scaleY12CoreGraphics7CGFloatVvg",
+                "moduleName": "QSVFace",
+                "isInternal": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:7QSVFace9FaceImageV",
+        "mangledName": "$s7QSVFace9FaceImageV",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Accelerate",
+        "printedName": "Accelerate",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FaceTemplate",
+        "printedName": "FaceTemplate",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(values:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.Float]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Float",
+                    "printedName": "Swift.Float",
+                    "usr": "s:Sf"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace12FaceTemplateV6valuesACSaySfG_tKcfc",
+            "mangledName": "$s7QSVFace12FaceTemplateV6valuesACSaySfG_tKcfc",
+            "moduleName": "QSVFace",
+            "isInternal": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(serialized:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace12FaceTemplateV10serializedAC10Foundation4DataV_tKcfc",
+            "mangledName": "$s7QSVFace12FaceTemplateV10serializedAC10Foundation4DataV_tKcfc",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "serialized",
+            "printedName": "serialized()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace12FaceTemplateV10serialized10Foundation4DataVyF",
+            "mangledName": "$s7QSVFace12FaceTemplateV10serialized10Foundation4DataVyF",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "verify",
+            "printedName": "verify(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace12FaceTemplateV6verifyySfAC_ACtFZ",
+            "mangledName": "$s7QSVFace12FaceTemplateV6verifyySfAC_ACtFZ",
+            "moduleName": "QSVFace",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:7QSVFace12FaceTemplateV",
+        "mangledName": "$s7QSVFace12FaceTemplateV",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "QSVFace"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "QsvFace",
+        "printedName": "QsvFace",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(license:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "QsvFace",
+                "printedName": "QSVFace.QsvFace",
+                "usr": "s:7QSVFace7QsvFaceC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:7QSVFace7QsvFaceC7licenseACSS_tKcfc",
+            "mangledName": "$s7QSVFace7QsvFaceC7licenseACSS_tKcfc",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "detect",
+            "printedName": "detect(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[QSVFace.Face]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Face",
+                    "printedName": "QSVFace.Face",
+                    "usr": "s:7QSVFace4FaceV"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace7QsvFaceC6detectySayAA0C0VGAA0C5ImageVKF",
+            "mangledName": "$s7QSVFace7QsvFaceC6detectySayAA0C0VGAA0C5ImageVKF",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "checkLiveness",
+            "printedName": "checkLiveness(_:face:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LivenessResult",
+                "printedName": "QSVFace.LivenessResult",
+                "usr": "s:7QSVFace14LivenessResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace7QsvFaceC13checkLiveness_4faceAA0E6ResultVAA0C5ImageV_AA0C0VtKF",
+            "mangledName": "$s7QSVFace7QsvFaceC13checkLiveness_4faceAA0E6ResultVAA0C5ImageV_AA0C0VtKF",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "extractTemplate",
+            "printedName": "extractTemplate(_:face:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FaceTemplate",
+                "printedName": "QSVFace.FaceTemplate",
+                "usr": "s:7QSVFace12FaceTemplateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FaceImage",
+                "printedName": "QSVFace.FaceImage",
+                "usr": "s:7QSVFace9FaceImageV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Face",
+                "printedName": "QSVFace.Face",
+                "usr": "s:7QSVFace4FaceV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace7QsvFaceC15extractTemplate_4faceAA0cE0VAA0C5ImageV_AA0C0VtKF",
+            "mangledName": "$s7QSVFace7QsvFaceC15extractTemplate_4faceAA0cE0VAA0C5ImageV_AA0C0VtKF",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "close",
+            "printedName": "close()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:7QSVFace7QsvFaceC5closeyyF",
+            "mangledName": "$s7QSVFace7QsvFaceC5closeyyF",
+            "moduleName": "QSVFace",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:7QSVFace7QsvFaceC",
+        "mangledName": "$s7QSVFace7QsvFaceC",
+        "moduleName": "QSVFace",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceEngine.swift",
+      "kind": "StringLiteral",
+      "offset": 6317,
+      "length": 42,
+      "value": "\"The models could not process this image.\""
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceEngine.swift",
+      "kind": "StringLiteral",
+      "offset": 6572,
+      "length": 42,
+      "value": "\"The models could not process this image.\""
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceImage.swift",
+      "kind": "IntegerLiteral",
+      "offset": 856,
+      "length": 4,
+      "value": "4096"
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceImage.swift",
+      "kind": "IntegerLiteral",
+      "offset": 996,
+      "length": 4,
+      "value": "1080"
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceTemplate.swift",
+      "kind": "IntegerLiteral",
+      "offset": 391,
+      "length": 3,
+      "value": "512"
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceTemplate.swift",
+      "kind": "StringLiteral",
+      "offset": 433,
+      "length": 22,
+      "value": "\"qsv-recognize-512-v1\""
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceTemplate.swift",
+      "kind": "Array",
+      "offset": 588,
+      "length": 35,
+      "value": "[84, 86, 83, 81, 1, 0, 0, 0, 20, 0]"
+    },
+    {
+      "filePath": "\/Users\/tom\/Documents\/QSV\/FaceSDK-iOS\/Sources\/QSVFaceCore\/FaceTemplate.swift",
+      "kind": "Array",
+      "offset": 650,
+      "length": 12,
+      "value": "[0, 2, 0, 0]"
+    }
+  ]
+}

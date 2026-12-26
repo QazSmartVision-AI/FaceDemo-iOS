@@ -8,7 +8,7 @@
 **Face SDK Pro** adds face attribute analysis. Everything runs on the device, with no network connection.
 
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
-![Arch](https://img.shields.io/badge/arch-arm64-blue)
+![Arch](https://img.shields.io/badge/arch-arm64%20%7C%20x86__64%20(simulator)-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
 [Sample apps](#sample-apps) · [SDK editions](#sdk-editions) · [Build and run](#build-and-run) · [Using the SDK](#using-the-sdk-in-your-app) · [Licenses](#licenses)
@@ -67,8 +67,7 @@ template using `FaceTemplate.verify`, then keep the highest scores. Both sample 
 - An iPhone or iPad with iOS 16 or later
 
 > [!NOTE]
-> The frameworks are built for devices (arm64) only, so the samples don't run in the iOS
-> Simulator. If you need a Simulator build, [contact us](#licenses) and we can provide one.
+> The frameworks run on devices (arm64) and in the iOS Simulator (arm64 and x86_64).
 
 ## Build and run
 
